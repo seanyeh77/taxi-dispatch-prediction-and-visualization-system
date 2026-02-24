@@ -1,6 +1,5 @@
 """Main entry point for the MaaS repositioning system."""
 
-import result_visualize
 
 
 def main():
