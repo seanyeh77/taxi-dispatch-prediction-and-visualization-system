@@ -215,10 +215,6 @@ Training metrics are logged in TensorBoard format in `simulation_output/`:
 - `value_loss`: Value network loss
 - `dist_entropy`: Action distribution entropy
 
-**Launch TensorBoard:**
-```bash
-tensorboard --logdir simulation_output/MyEnv/MyEnv/mappo/simu_para/run1/logs
-```
 
 ## Development Tools
 
