@@ -1,7 +1,6 @@
 """Main entry point for the MaaS repositioning system."""
 
 
-
 def main():
     """Main function to run visualization pipeline."""
     print("MaaS Vehicle Repositioning System")
