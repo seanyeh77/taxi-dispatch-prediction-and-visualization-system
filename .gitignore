@@ -1,0 +1,14 @@
+.venv
+.ruff_cache
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.vscode/
+
+# System files
+.DS_Store
+
+# results
+results/
+simulation_results/
