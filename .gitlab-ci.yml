@@ -1,4 +1,4 @@
-# GitLab CI/CD Configuration for AHP Risk Analysis Tool
+# GitLab CI/CD Configuration for Python Project
 
 stages:
   - test

@@ -13,6 +13,7 @@ __pycache__/
 .tox/
 .coverage
 .coverage.*
+coverage.xml
 htmlcov/
 
 # Build artifacts
