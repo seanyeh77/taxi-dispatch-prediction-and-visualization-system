@@ -30,20 +30,33 @@ Before you begin, ensure you have [uv](https://docs.astral.sh/uv/getting-started
 
 1. Clone the project:
 ```bash
-git clone <repository-url>
-cd maas-reposition
+git clone https://gitlab.seanyeh77.com/seanyeh77/taxi-dispatch-prediction-and-visualization-system
+cd taxi-dispatch-prediction-and-visualization-system
 ```
 
-2. Navigate to the project directory and set up the environment:
+2. **Install all dependencies (including dev tools):**
 ```bash
 uv sync
 ```
 
 This will automatically create a virtual environment and install all required dependencies.
 
-### Quick Start
+3. **Install package in editable mode:**
+```bash
+uv pip install -e .
+```
 
-After installation, you can immediately run the visualization tool:
+This allows you to import modules from `src/` anywhere in your project.
+
+### Run Visualization
+
+After installation, generate interactive HTML reports:
+
+```bash
+uv run python src/result_visualize.py
+```
+
+Or use the installed command-line tool:
 
 ```bash
 uv run python result_visualize.py
@@ -55,8 +68,7 @@ This will generate interactive HTML reports in the `results/` directory.
 
 The project follows a functional architecture optimized for data processing and visualization:
 
-- **`main.py`**: Entry point (placeholder for training orchestration)
-- **`result_visualize.py`**: Complete visualization pipeline with modular functions
+- **`src/result_visualize.py`**: Complete visualization pipeline with modular functions
   - **Data Loading**: Load zone attributes, simulation states, and order history
   - **Spatial Analysis**: Calculate supply-demand balance and empty vehicle distribution
   - **Map Generation**: Create interactive Folium maps with zone coloring and car markers
@@ -64,8 +76,8 @@ The project follows a functional architecture optimized for data processing and 
   - **Repositioning Algorithm**: Weighted random action selection based on regional imbalance
 
 **Design Principles:**
-- Functional separation of concerns within a single visualization module
-- Configurable constants for easy customization
+- Functional separation of concerns for easy maintenance
+- Configurable constants for customization
 - Comprehensive error handling and validation
 - Clear data flow from simulation outputs to visual reports
 
@@ -73,7 +85,7 @@ The project follows a functional architecture optimized for data processing and 
 
 ### Visualization Modes
 
-The visualization system supports two operational modes configured in `result_visualize.py`:
+The visualization system supports two operational modes configured in `src/result_visualize.py`:
 
 **1. Balance Mode** (`current_city_balance`)
 - Visualizes supply-demand imbalance across zones
@@ -87,7 +99,7 @@ The visualization system supports two operational modes configured in `result_vi
 
 ### Key Constants
 
-Edit `result_visualize.py` to customize:
+Edit `src/result_visualize.py` to customize settings:
 
 ```python
 # Map Configuration
@@ -105,21 +117,12 @@ MODE = "current_city_balance"  # or "eval_city_state"
 
 ## Usage
 
-Run the visualization pipeline using one of the following methods:
+### Running Visualization
 
-**Method 1: Using uv (recommended)**
-```bash
-uv run python result_visualize.py
-```
+Execute the visualization tool:
 
-**Method 2: Direct Python execution**
 ```bash
-python result_visualize.py
-```
-
-**Method 3: Running the main entry point**
-```bash
-uv run python main.py
+uv run python src/result_visualize.py
 ```
 
 ### Workflow
@@ -142,7 +145,7 @@ After execution, open the HTML files in `results/` with a web browser:
 ## Input Data Format
 
 ### Zone Attributes CSV
-Located at `data/tetra_bins/tetra_bin_attributes.csv`:
+Location: `data/tetra_bins/tetra_bin_attributes.csv`
 
 ```csv
 tetra_id,north_neighbor,south_neighbor,east_neighbor,west_neighbor,latitude,longitude,...
@@ -157,7 +160,7 @@ tetra_id,north_neighbor,south_neighbor,east_neighbor,west_neighbor,latitude,long
 - `latitude`, `longitude`: Zone centroid coordinates
 
 ### Order Data CSV
-Located at `data/yoxi_order.csv`:
+Location: `data/yoxi_order.csv`
 
 ```csv
 DriverId,OrderTime,PickupLat,PickupLon,...
@@ -167,7 +170,7 @@ D002,2024-01-01 08:05:00,25.052,121.536,...
 ```
 
 ### Simulation State JSON
-Located at `simulation_output/MyEnv/MyEnv/mappo/simu_para/run1/states/*.json`:
+Location: `simulation_output/MyEnv/MyEnv/mappo/simu_para/run1/states/*.json`
 
 ```json
 {
@@ -241,15 +244,20 @@ uv run ruff format .
 ## Project Structure
 
 ```
-maas-reposition/
+taxi-dispatch-prediction-and-visualization-system/
 ├── README.md                    # Project documentation
 ├── pyproject.toml              # Python dependencies and project metadata
 ├── uv.lock                     # Dependency lock file
 ├── .gitignore                  # Git ignore rules
 ├── .python-version             # Python version specification
 │
-├── main.py                     # Main entry point (minimal)
-├── result_visualize.py         # Complete visualization pipeline
+├── src/                        # Source code directory
+│   ├── __init__.py            # Package marker
+│   └── result_visualize.py    # Complete visualization pipeline
+│
+├── tests/                      # Test directory
+│   ├── __init__.py            # Package marker
+│   └── test_main.py           # Unit tests
 │
 ├── data/                       # Input data directory
 │   ├── yoxi_order.csv         # Historical order records
@@ -297,15 +305,3 @@ See `pyproject.toml` for the complete dependency list.
 4. **Visualization**: Generate color-coded maps and directional markers
 5. **Metric Aggregation**: Create time series charts comparing optimization performance
 6. **Export**: Save all visualizations and data files to `results/`
-
-## License
-
-Please refer to the project's license file.
-
-## Contributing
-
-Contributions are welcome! Please submit issues or pull requests to improve the project.
-
-## Contact
-
-For questions or suggestions, please use the issue tracking system.
