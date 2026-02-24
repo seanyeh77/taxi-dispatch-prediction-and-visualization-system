@@ -1,14 +1,39 @@
+# Python
 .venv
-.ruff_cache
-__pycache__
-*.pyc
-*.pyo
-*.pyd
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Python cache and testing
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+
+# Build artifacts
+*.egg-info/
+dist/
+build/
+
+# IDE
 .vscode/
+.idea/
 
 # System files
 .DS_Store
+*.swp
+*.swo
+*~
 
-# results
-results/
-simulation_results/
+# Results directory - keep folder but ignore contents
+results/*
+!results/.gitkeep
+
+# Simulation output directory - keep folder but ignore contents
+simulation_output/*
+!simulation_output/.gitkeep
